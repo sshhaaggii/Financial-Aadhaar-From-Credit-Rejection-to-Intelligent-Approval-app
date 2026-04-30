@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Aadhaar - Complete Financial Identity</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-base': '#0A0E1A',
+                        'bg-surface': '#111827',
+                        'bg-card': '#1A2235',
+                        'accent-teal': '#00D4B8',
+                        'accent-gold': '#F5A623',
+                        'accent-amber': '#FF8C42',
+                        'text-primary': '#F0F4FF',
+                        'text-muted': '#6B7FA3',
+                    },
+                    fontFamily: {
+                        'syne': ['Syne', 'sans-serif'],
+                        'dm': ['DM Sans', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0A0E1A;
+            color: #F0F4FF;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Animated background grid */
+        .animated-bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 184, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: slideGrid 20s linear infinite;
+        }
+        
+        @keyframes slideGrid {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+        
+        /* Geometric floating shapes */
+        .floating-shapes {
+            position: absolute;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        
+        .shape-1 {
+            animation: float1 6s ease-in-out infinite;
+        }
+        
+        .shape-2 {
+            animation: float2 8s ease-in-out infinite;
+        }
+        
+        .shape-3 {
+            animation: float3 7s ease-in-out infinite;
+        }
+        
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 30px) rotate(180deg); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-40px, 40px) rotate(-180deg); }
+        }
+        
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -30px) rotate(180deg); }
+        }
+        
+        /* Glow effect */
+        .glow-teal {
+            box-shadow: 0 0 20px rgba(0, 212, 184, 0.3);
+        }
+        
+        .glow-teal:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 184, 0.5);
+        }
+        
+        /* Pulsing animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 212, 184, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 212, 184, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 212, 184, 0); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        /* Shimmer effect */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .shimmer {
+            animation: shimmer 2s infinite;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 212, 184, 0),
+                rgba(0, 212, 184, 0.3),
+                rgba(0, 212, 184, 0)
+            );
+            background-size: 1000px 100%;
+        }
+        
+        /* Typewriter effect */
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .typewriter {
+            animation: typewriter 0.5s steps(40, end);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+        
+        button, a {
+            transition: all 0.3s ease;
+        }
+        
+        /* Glassmorphism effect */
+        .glassmorphism {
+            background: rgba(26, 34, 53, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 184, 0.1);
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #00D4B8;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00E5CB;
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/index-CMyAXDh2.js"></script>
+</head>
+<body class="bg-[#0A0E1A] text-[#F0F4FF] overflow-hidden">
+    <div id="root"></div>
+</body>
+</html>
